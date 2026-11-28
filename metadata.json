@@ -1,0 +1,6 @@
+{
+  "name": "Calculator",
+  "description": "Offline scientific calculator with Liquid Glass UI, unit converter, history, and Rust calculation engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

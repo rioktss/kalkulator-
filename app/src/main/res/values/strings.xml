@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="mode_standard">Standard</string>
+    <string name="mode_scientific">Scientific</string>
+    <string name="nav_history">History</string>
+    <string name="nav_converter">Converter</string>
+    <string name="nav_settings">Settings</string>
+    <string name="cd_history">Calculation History</string>
+    <string name="cd_converter">Unit Converter</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_backspace">Delete last character</string>
+    <string name="cd_toggle_mode">Switch calculator mode</string>
+    <string name="cd_angle_mode">Toggle angle unit</string>
+    <string name="cd_swap_units">Swap units</string>
+    <string name="cd_clear_history">Clear all history</string>
+    <string name="cd_delete_item">Delete history item</string>
+    <string name="empty_history_title">No calculations yet</string>
+    <string name="empty_history_subtitle">Your expressions and results will appear here offline.</string>
+    <string name="memory_indicator">M</string>
+    <string name="deg">DEG</string>
+    <string name="rad">RAD</string>
+</resources>
