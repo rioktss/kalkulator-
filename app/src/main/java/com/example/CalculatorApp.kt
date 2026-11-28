@@ -49,7 +49,9 @@ fun CalculatorApp(
         glassOpacity = settings.glassOpacity,
         blurIntensity = settings.blurIntensity,
     ) {
-        LiquidGlassBackground {
+        LiquidGlassBackground(
+            showAmbientAurora = activeSheet != SheetOverlay.NONE,
+        ) {
             CalculatorScreen(
                 calcState = calcState,
                 settings = settings,

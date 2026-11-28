@@ -80,14 +80,19 @@ fun SettingsScreen(
 ) {
     val palette = LocalLiquidGlassPalette.current
     val sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    val sheetBorder = com.example.ui.components.liquidGlassRimBrush(
+        topAlpha = if (palette.isDark) 0.72f else 0.94f,
+        bottomAlpha = if (palette.isDark) 0.30f else 0.60f,
+        flankAlpha = if (palette.isDark) 0.08f else 0.25f,
+    )
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(max = 700.dp)
             .clip(sheetShape)
-            .background(palette.sheetBackground)
-            .border(0.75.dp, palette.border, sheetShape)
+            .background(palette.sheetBackground.copy(alpha = if (palette.isDark) 0.76f else 0.88f))
+            .border(1.1.dp, sheetBorder, sheetShape)
             .navigationBarsPadding(),
     ) {
         // iOS Grabber Handle
@@ -120,17 +125,27 @@ fun SettingsScreen(
             Box(
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
-                    .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .defaultMinSize(minWidth = 48.dp, minHeight = 36.dp)
+                    .clip(CircleShape)
+                    .background(palette.groupedSurface.copy(alpha = if (palette.isDark) 0.72f else 0.88f))
+                    .border(
+                        1.dp,
+                        com.example.ui.components.liquidGlassRimBrush(
+                            topAlpha = if (palette.isDark) 0.68f else 0.92f,
+                            bottomAlpha = if (palette.isDark) 0.34f else 0.62f,
+                            flankAlpha = if (palette.isDark) 0.08f else 0.25f,
+                        ),
+                        CircleShape,
+                    )
                     .clickable(role = Role.Button, onClick = onBack)
-                    .padding(horizontal = 8.dp)
+                    .padding(horizontal = 14.dp, vertical = 7.dp)
                     .testTag("settings_back_button"),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = "Done",
                     style = MaterialTheme.typography.bodyLarge.copy(
-                        fontSize = 16.sp,
+                        fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                     ),
                     color = palette.iosBlue,
@@ -316,11 +331,13 @@ private fun IosGroupedSection(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val palette = LocalLiquidGlassPalette.current
+    val cardShape = RoundedCornerShape(16.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(palette.groupedSurface),
+            .clip(cardShape)
+            .background(palette.groupedSurface.copy(alpha = if (palette.isDark) 0.68f else 0.86f))
+            .border(0.75.dp, Color.White.copy(alpha = if (palette.isDark) 0.16f else 0.75f), cardShape),
         content = content,
     )
 }
