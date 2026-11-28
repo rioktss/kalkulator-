@@ -56,9 +56,6 @@ fun CalculatorScreen(
             GlassTopBar(
                 mode = calcState.mode,
                 memoryHasValue = calcState.memoryHasValue,
-                hapticEnabled = settings.hapticEnabled,
-                soundEnabled = settings.soundEnabled,
-                onSelectMode = viewModel::setMode,
                 onToggleMode = viewModel::toggleMode,
                 onOpenHistory = onOpenHistory,
                 onOpenConverter = onOpenConverter,

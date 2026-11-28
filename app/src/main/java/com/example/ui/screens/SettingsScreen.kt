@@ -32,9 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Architecture
-import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.DarkMode
-import androidx.compose.material.icons.rounded.LensBlur
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material3.HorizontalDivider
@@ -74,25 +72,18 @@ fun SettingsScreen(
     onSoundChange: (Boolean) -> Unit,
     onPrecisionChange: (Int) -> Unit,
     onDefaultAngleChange: (AngleMode) -> Unit,
-    onGlassOpacityChange: (Float) -> Unit,
-    onBlurIntensityChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val palette = LocalLiquidGlassPalette.current
     val sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
-    val sheetBorder = com.example.ui.components.liquidGlassRimBrush(
-        topAlpha = if (palette.isDark) 0.72f else 0.94f,
-        bottomAlpha = if (palette.isDark) 0.30f else 0.60f,
-        flankAlpha = if (palette.isDark) 0.08f else 0.25f,
-    )
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(max = 700.dp)
             .clip(sheetShape)
-            .background(palette.sheetBackground.copy(alpha = if (palette.isDark) 0.76f else 0.88f))
-            .border(1.1.dp, sheetBorder, sheetShape)
+            .background(palette.sheetBackground)
+            .border(0.75.dp, palette.separator, sheetShape)
             .navigationBarsPadding(),
     ) {
         // iOS Grabber Handle
@@ -125,27 +116,17 @@ fun SettingsScreen(
             Box(
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
-                    .defaultMinSize(minWidth = 48.dp, minHeight = 36.dp)
-                    .clip(CircleShape)
-                    .background(palette.groupedSurface.copy(alpha = if (palette.isDark) 0.72f else 0.88f))
-                    .border(
-                        1.dp,
-                        com.example.ui.components.liquidGlassRimBrush(
-                            topAlpha = if (palette.isDark) 0.68f else 0.92f,
-                            bottomAlpha = if (palette.isDark) 0.34f else 0.62f,
-                            flankAlpha = if (palette.isDark) 0.08f else 0.25f,
-                        ),
-                        CircleShape,
-                    )
+                    .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable(role = Role.Button, onClick = onBack)
-                    .padding(horizontal = 14.dp, vertical = 7.dp)
+                    .padding(horizontal = 8.dp)
                     .testTag("settings_back_button"),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = "Done",
                     style = MaterialTheme.typography.bodyLarge.copy(
-                        fontSize = 15.sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                     ),
                     color = palette.iosBlue,
@@ -193,32 +174,6 @@ fun SettingsScreen(
                         onOptionSelected = onThemeChange,
                     )
                 }
-
-                IosIndentedDivider()
-
-                IosSliderRow(
-                    icon = Icons.Rounded.BlurOn,
-                    badgeColor = Color(0xFF0A84FF),
-                    title = "Glass Opacity",
-                    valueText = "${(settings.glassOpacity * 100).roundToInt()}%",
-                    value = settings.glassOpacity,
-                    valueRange = 0.4f..1.5f,
-                    onValueChange = onGlassOpacityChange,
-                    testTag = "slider_glass_opacity",
-                )
-
-                IosIndentedDivider()
-
-                IosSliderRow(
-                    icon = Icons.Rounded.LensBlur,
-                    badgeColor = Color(0xFF32ADE6),
-                    title = "Surface Sheen",
-                    valueText = "${(settings.blurIntensity * 100).roundToInt()}%",
-                    value = settings.blurIntensity,
-                    valueRange = 0.0f..1.0f,
-                    onValueChange = onBlurIntensityChange,
-                    testTag = "slider_blur_intensity",
-                )
             }
 
             Spacer(modifier = Modifier.height(18.dp))
@@ -331,13 +286,12 @@ private fun IosGroupedSection(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val palette = LocalLiquidGlassPalette.current
-    val cardShape = RoundedCornerShape(16.dp)
+    val cardShape = RoundedCornerShape(14.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(cardShape)
-            .background(palette.groupedSurface.copy(alpha = if (palette.isDark) 0.68f else 0.86f))
-            .border(0.75.dp, Color.White.copy(alpha = if (palette.isDark) 0.16f else 0.75f), cardShape),
+            .background(palette.groupedSurface),
         content = content,
     )
 }

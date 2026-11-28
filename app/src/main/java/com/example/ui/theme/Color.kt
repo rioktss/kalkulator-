@@ -3,18 +3,18 @@ package com.example.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-// Authentic iOS 26 Liquid Glass OLED Dark Mode Palette
+// Clean iOS OLED Dark Mode Palette (v1 + AGSL Liquid Glass)
 val DarkBackground = Color(0xFF000000)
-val DarkSheetBackground = Color(0xFF0C0C10)
-val DarkGroupedSurface = Color(0xFF17171C)
-val DarkSeparator = Color(0x3DFFFFFF)
-val DarkPrimaryGlass = Color(0xFF0E0E12)       // Smoked pitch-black glass circle base
-val DarkSecondaryGlass = Color(0xFF101015)     // Smoked scientific / capsule dock base
-val DarkUtilityGlass = Color(0xFF28282E)       // Frosted dark slate utility glass circle base
-val DarkBorder = Color(0x45FFFFFF)
-val DarkSpecularHighlight = Color(0xB8FFFFFF)
+val DarkSheetBackground = Color(0xFF121214)
+val DarkGroupedSurface = Color(0xFF1C1C1E)
+val DarkSeparator = Color(0xFF38383A)
+val DarkPrimaryGlass = Color(0xFF242428)       // iOS dark numeric circle base
+val DarkSecondaryGlass = Color(0xFF1C1C1E)     // iOS scientific / capsule base
+val DarkUtilityGlass = Color(0xFF5C5C60)       // iOS top utility circle base
+val DarkBorder = Color(0x28FFFFFF)
+val DarkSpecularHighlight = Color(0x52FFFFFF)
 val DarkTextPrimary = Color(0xFFFFFFFF)
-val DarkTextSecondary = Color(0xFF98989F)
+val DarkTextSecondary = Color(0xFF8E8E93)
 val DarkAccent = Color(0xFFFF9F0A)             // iOS Calculator Orange
 val DarkOperatorAccent = Color(0xFFFF9F0A)
 val DarkIosBlue = Color(0xFF0A84FF)

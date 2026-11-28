@@ -92,7 +92,7 @@ class CalculatorUiTest {
         // Open Settings sheet
         composeRule.onNodeWithTag("top_settings_button").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("slider_glass_opacity").assertIsDisplayed()
+        composeRule.onNodeWithTag("slider_precision").assertIsDisplayed()
     }
 
     @Test

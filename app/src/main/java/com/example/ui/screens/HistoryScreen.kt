@@ -70,11 +70,6 @@ fun HistoryScreen(
     val palette = LocalLiquidGlassPalette.current
     var showClearDialog by remember { mutableStateOf(false) }
     val sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
-    val sheetBorder = com.example.ui.components.liquidGlassRimBrush(
-        topAlpha = if (palette.isDark) 0.72f else 0.94f,
-        bottomAlpha = if (palette.isDark) 0.30f else 0.60f,
-        flankAlpha = if (palette.isDark) 0.08f else 0.25f,
-    )
 
     if (showClearDialog) {
         AlertDialog(
@@ -104,8 +99,8 @@ fun HistoryScreen(
             .fillMaxWidth()
             .heightIn(min = 340.dp, max = 640.dp)
             .clip(sheetShape)
-            .background(palette.sheetBackground.copy(alpha = if (palette.isDark) 0.76f else 0.88f))
-            .border(1.1.dp, sheetBorder, sheetShape)
+            .background(palette.sheetBackground)
+            .border(0.75.dp, palette.separator, sheetShape)
             .navigationBarsPadding(),
     ) {
         Box(
@@ -131,26 +126,16 @@ fun HistoryScreen(
             ) {
                 Box(
                     modifier = Modifier
-                        .defaultMinSize(minWidth = 48.dp, minHeight = 36.dp)
-                        .clip(CircleShape)
-                        .background(palette.groupedSurface.copy(alpha = if (palette.isDark) 0.72f else 0.88f))
-                        .border(
-                            1.dp,
-                            com.example.ui.components.liquidGlassRimBrush(
-                                topAlpha = if (palette.isDark) 0.68f else 0.92f,
-                                bottomAlpha = if (palette.isDark) 0.34f else 0.62f,
-                                flankAlpha = if (palette.isDark) 0.08f else 0.25f,
-                            ),
-                            CircleShape,
-                        )
+                        .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable(role = Role.Button, onClick = { showClearDialog = true })
-                        .padding(horizontal = 14.dp, vertical = 7.dp)
+                        .padding(horizontal = 8.dp)
                         .testTag("history_clear_all_button"),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = "Clear",
-                        style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium),
+                        style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp),
                         color = palette.error,
                     )
                 }
@@ -169,27 +154,17 @@ fun HistoryScreen(
             Box(
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
-                    .defaultMinSize(minWidth = 48.dp, minHeight = 36.dp)
-                    .clip(CircleShape)
-                    .background(palette.groupedSurface.copy(alpha = if (palette.isDark) 0.72f else 0.88f))
-                    .border(
-                        1.dp,
-                        com.example.ui.components.liquidGlassRimBrush(
-                            topAlpha = if (palette.isDark) 0.68f else 0.92f,
-                            bottomAlpha = if (palette.isDark) 0.34f else 0.62f,
-                            flankAlpha = if (palette.isDark) 0.08f else 0.25f,
-                        ),
-                        CircleShape,
-                    )
+                    .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable(role = Role.Button, onClick = onBack)
-                    .padding(horizontal = 14.dp, vertical = 7.dp)
+                    .padding(horizontal = 8.dp)
                     .testTag("history_back_button"),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = "Done",
                     style = MaterialTheme.typography.bodyLarge.copy(
-                        fontSize = 15.sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                     ),
                     color = palette.iosBlue,
@@ -248,7 +223,7 @@ fun HistoryScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(itemShape)
-                            .background(palette.groupedSurface.copy(alpha = if (palette.isDark) 0.68f else 0.86f)),
+                            .background(palette.groupedSurface),
                     ) {
                         HistoryRow(
                             item = item,

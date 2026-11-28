@@ -50,7 +50,7 @@ fun CalculatorApp(
         blurIntensity = settings.blurIntensity,
     ) {
         LiquidGlassBackground(
-            showAmbientAurora = activeSheet != SheetOverlay.NONE,
+            showAmbientAurora = activeSheet == SheetOverlay.CONVERTER,
         ) {
             CalculatorScreen(
                 calcState = calcState,
@@ -67,7 +67,7 @@ fun CalculatorApp(
                     onDismissRequest = { activeSheet = SheetOverlay.NONE },
                     sheetState = sheetState,
                     containerColor = Color.Transparent,
-                    scrimColor = Color.Black.copy(alpha = 0.45f),
+                    scrimColor = Color.Black.copy(alpha = 0.58f),
                     dragHandle = null,
                 ) {
                     when (activeSheet) {
@@ -99,8 +99,6 @@ fun CalculatorApp(
                             onSoundChange = viewModel::setSoundEnabled,
                             onPrecisionChange = viewModel::setDecimalPrecision,
                             onDefaultAngleChange = viewModel::setDefaultAngleMode,
-                            onGlassOpacityChange = viewModel::setGlassOpacity,
-                            onBlurIntensityChange = viewModel::setBlurIntensity,
                         )
                         SheetOverlay.NONE -> Unit
                     }
